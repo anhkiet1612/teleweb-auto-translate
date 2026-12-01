@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "TeleWeb Auto Translate — Telegram 网页版翻译"
+  },
+  "extDesc": {
+    "message": "自动识别并在 Telegram Web（Web K 与 Web A）上实时翻译消息与引用回复。"
+  }
+}

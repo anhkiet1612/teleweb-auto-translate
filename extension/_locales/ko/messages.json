@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "TeleWeb Auto Translate — 텔레그램 웹 번역"
+  },
+  "extDesc": {
+    "message": "Telegram Web(Web K 및 Web A)에서 메시지와 답장 인용을 자동 감지하여 번역합니다."
+  }
+}
