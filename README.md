@@ -9,6 +9,7 @@
 *Break every language barrier on Telegram Web — auto-detect incoming languages, translate both messages & quoted replies, switch between Bilingual or In-Place Replace mode, and reply in your partner's language with `Alt + T`.*
 
 <p align="center">
+  <a href="https://github.com/anhkiet1612/teleweb-auto-translate/releases/latest"><img src="https://img.shields.io/github/v/release/anhkiet1612/teleweb-auto-translate?style=for-the-badge&logo=github&color=22c55e&label=Download%20Release" alt="Latest Release" /></a>
   <a href="https://github.com/anhkiet1612/teleweb-auto-translate/stargazers"><img src="https://img.shields.io/github/stars/anhkiet1612/teleweb-auto-translate?style=for-the-badge&logo=github&color=2481cc" alt="GitHub Stars" /></a>
   <img src="https://img.shields.io/badge/Manifest-V3-2AABEE?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/Telegram%20Web-Web%20K%20%26%20Web%20A-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Web K & A" />
@@ -18,6 +19,8 @@
 </p>
 
 <p align="center">
+  <a href="#-preview--hình-ảnh-thực-tế"><strong>🖼️ Preview</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#-english"><strong>🇬🇧 English</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#-中文"><strong>🇨🇳 简体中文</strong></a>
@@ -26,10 +29,23 @@
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#-supported-languages--支持语言--ngôn-ngữ-hỗ-trợ"><strong>🗺️ 28 Languages</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
-  <a href="#-architecture--kiến-trúc"><strong>🧩 Architecture</strong></a>
-  &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#-author--contact--liên-hệ"><strong>👨‍💻 Author & Zalo</strong></a>
 </p>
+
+</div>
+
+---
+
+<a id="-preview--hình-ảnh-thực-tế"></a>
+
+## 🖼️ Preview · 效果预览 · Hình ảnh thực tế
+
+<div align="center">
+
+| 🎯 Compact Brand Logo & Quick Menu | 💬 Real-Time Chat Translation on Telegram Web |
+| :---: | :---: |
+| <img src="docs/screenshots/quick-menu-preview.png" alt="TeleWeb Auto Translate Quick Menu" width="280" /> | <img src="docs/screenshots/chat-translation-preview.png" alt="Telegram Web Live Translation Preview" width="460" /> |
+| *1 circular brand logo • Blue/White toggle buttons • Searchable native language picker • Auto-matches your Chrome language* | *Instant auto language detection • Bilingual or Replace mode • Translates messages & quoted replies* |
 
 </div>
 

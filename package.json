@@ -1,6 +1,6 @@
 {
   "name": "teleweb-auto-translate",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Lê Đình Kiệt (Zalo/Tel: 0359217137)",
   "homepage": "https://github.com/anhkiet1612/teleweb-auto-translate#readme",
   "repository": {
@@ -11,6 +11,7 @@
   "type": "module",
   "scripts": {
     "generate:icons": "node scripts/generate-icons.mjs",
+    "package:zip": "node scripts/build-zip.mjs",
     "test": "node --test tests/lang-detect.test.mjs tests/translator.test.mjs tests/telegram-adapter.test.mjs",
     "test:live": "node --test tests/live-smoke.test.mjs",
     "test:all": "node --test tests/*.test.mjs"

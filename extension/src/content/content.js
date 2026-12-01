@@ -27,7 +27,7 @@ const MAX_CONCURRENT_AUTO_TRANSLATIONS = 3;
 
 class TelegramWebTranslatorController {
   constructor() {
-    this.ui = createTranslatorUI(null, document);
+    this.ui = createTranslatorUI();
     this.settings = getDefaultSettings();
     this.autoQueue = [];
     this.activeAutoCount = 0;
@@ -39,8 +39,8 @@ class TelegramWebTranslatorController {
   }
 
   async init() {
+    this.ui = createTranslatorUI();
     await this.loadSettings();
-    this.ui = createTranslatorUI(this.settings.targetLang, document);
     this.setupObservers();
     this.setupKeyboardShortcuts();
     this.setupChromeMessageListener();
@@ -80,9 +80,6 @@ class TelegramWebTranslatorController {
   }
 
   handleSettingsChange(prev, next) {
-    if (prev.targetLang !== next.targetLang) {
-      this.ui = createTranslatorUI(next.targetLang, document);
-    }
     this.renderFloatingControls();
 
     if (!next.enabled) {
@@ -180,11 +177,6 @@ class TelegramWebTranslatorController {
         }
         if (mutation.type === 'attributes' && (target === document.documentElement || target === document.body)) {
           this.refreshThemeClass();
-          const nextUi = createTranslatorUI(null, document);
-          if (nextUi.locale !== this.ui.locale) {
-            this.ui = nextUi;
-            this.renderFloatingControls();
-          }
           continue;
         }
         if (this.settings.enabled) {

@@ -72,22 +72,33 @@ export function isSupportedLang(code) {
 }
 
 /**
- * Resolves the user's preferred language from browser / Chrome UI locale.
+ * Resolves the user's Chrome/browser UI language (ignoring page <html lang>).
  */
 export function detectUserPreferredLang(localeOverride = null) {
-  const raw =
-    localeOverride ||
-    (typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage ? chrome.i18n.getUILanguage() : null) ||
-    (typeof navigator !== 'undefined' ? navigator.language : null) ||
-    'en';
-
-  const normalized = normalizeLangCode(raw);
-  if (LANG_NAME_MAP.has(normalized.toLowerCase())) {
-    return LANG_NAME_MAP.get(normalized.toLowerCase()).code;
+  const candidates = [];
+  if (localeOverride) candidates.push(localeOverride);
+  if (typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage) {
+    candidates.push(chrome.i18n.getUILanguage());
   }
-  const base = normalized.split('-')[0].toLowerCase();
-  if (LANG_NAME_MAP.has(base)) {
-    return LANG_NAME_MAP.get(base).code;
+  if (typeof navigator !== 'undefined') {
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    if (navigator.language) {
+      candidates.push(navigator.language);
+    }
+  }
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const normalized = normalizeLangCode(raw);
+    if (LANG_NAME_MAP.has(normalized.toLowerCase())) {
+      return LANG_NAME_MAP.get(normalized.toLowerCase()).code;
+    }
+    const base = normalized.split('-')[0].toLowerCase();
+    if (LANG_NAME_MAP.has(base)) {
+      return LANG_NAME_MAP.get(base).code;
+    }
   }
   return 'en';
 }

@@ -820,18 +820,26 @@ const UI_STRINGS = {
 };
 
 /**
- * Resolves the UI locale from preferred language (user's chosen targetLang), Telegram document lang,
- * Chrome UI locale, or navigator.language, with automatic English fallback.
+ * Resolves the UI locale strictly from the user's Chrome/browser language
+ * (never overridden by Telegram Web's hardcoded <html lang="en">), with English fallback.
  */
-export function resolveUiLocale(localeOverride = null, doc = typeof document !== 'undefined' ? document : null) {
-  const candidates = [
-    localeOverride,
-    doc?.documentElement?.getAttribute?.('lang'),
-    typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage ? chrome.i18n.getUILanguage() : null,
-    typeof navigator !== 'undefined' ? navigator.language : null
-  ].filter(Boolean);
+export function resolveUiLocale(localeOverride = null) {
+  const candidates = [];
+  if (localeOverride) candidates.push(localeOverride);
+  if (typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage) {
+    candidates.push(chrome.i18n.getUILanguage());
+  }
+  if (typeof navigator !== 'undefined') {
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    if (navigator.language) {
+      candidates.push(navigator.language);
+    }
+  }
 
   for (const raw of candidates) {
+    if (!raw) continue;
     const preferred = detectUserPreferredLang(raw);
     if (UI_STRINGS[preferred]) return preferred;
     const base = preferred.split('-')[0];
@@ -840,8 +848,8 @@ export function resolveUiLocale(localeOverride = null, doc = typeof document !==
   return 'en';
 }
 
-export function createTranslatorUI(localeOverride = null, doc = typeof document !== 'undefined' ? document : null) {
-  const locale = resolveUiLocale(localeOverride, doc);
+export function createTranslatorUI(localeOverride = null) {
+  const locale = resolveUiLocale(localeOverride);
   const dict = UI_STRINGS[locale] || UI_STRINGS.en;
 
   return {

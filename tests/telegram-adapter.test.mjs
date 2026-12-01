@@ -210,12 +210,24 @@ test('Telegram Web K: extracts main text AND reply quote, supports replace mode 
   assert.equal(findComposerInput(document)?.getAttribute('data-peer-id'), '12345');
 });
 
-test('Telegram Web A: extracts clean text AND EmbeddedMessage reply quote and auto-detects page lang', () => {
+test('Telegram Web A: extracts clean text AND EmbeddedMessage reply quote; Chrome UI lang is never overridden by <html lang="en">', () => {
   const dom = new JSDOM(WEB_A_HTML, { url: 'https://web.telegram.org/a/#123456' });
   const { document, location } = dom.window;
 
   assert.equal(detectTelegramClient(document, location), 'web-a');
-  assert.equal(createTranslatorUI(null, document).locale, 'zh-CN');
+
+  // Even when page <html lang="en">, Chrome UI language 'vi' MUST win
+  const prevChrome = globalThis.chrome;
+  globalThis.chrome = { i18n: { getUILanguage: () => 'vi' } };
+  try {
+    const ui = createTranslatorUI();
+    assert.equal(ui.locale, 'vi');
+    assert.equal(ui.t('modeAuto'), 'Tất cả → Bạn');
+    assert.equal(ui.t('autoTranslate'), 'Tự động dịch');
+    assert.equal(ui.t('translateReplies'), 'Dịch câu rep');
+  } finally {
+    globalThis.chrome = prevChrome;
+  }
 
   const messages = scanTelegramMessages(document, location);
   assert.equal(messages.length, 1);
